@@ -1,0 +1,89 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-bg: #060D0E;
+  --color-surface: #0a1517;
+  --color-teal: #0B4650;
+  --color-teal-mid: #1A6B78;
+  --color-teal-light: #0D5A68;
+  --color-lime: #E6FF2B;
+  --color-divider: #D6D6D6;
+  --color-muted: #8A9BA8;
+  --color-white: #FFFFFF;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+
+  --color-background: #060D0E;
+  --color-foreground: #FFFFFF;
+  --color-card: #060D0E;
+  --color-card-foreground: #FFFFFF;
+  --color-primary: #E6FF2B;
+  --color-primary-foreground: #0B4650;
+  --color-secondary: #0B4650;
+  --color-secondary-foreground: #FFFFFF;
+  --color-muted-foreground: #8A9BA8;
+  --color-accent: #E6FF2B;
+  --color-accent-foreground: #0B4650;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #1A6B78;
+  --color-input: #1A6B78;
+  --color-ring: #E6FF2B;
+  --color-popover: #0a1517;
+  --color-popover-foreground: #FFFFFF;
+
+  --font-display: "Ubuntu", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: #060D0E; color: #FFFFFF; font-family: "Inter", system-ui, sans-serif; }
+  h1,h2,h3,h4,h5,h6, .font-display { font-family: "Ubuntu", system-ui, sans-serif; font-weight: 700; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #0B4650; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #1A6B78; }
+}
+
+@utility neu-raised {
+  background: #060D0E;
+  box-shadow: 6px 6px 12px #020708, -6px -6px 12px #101E20;
+}
+@utility neu-raised-sm {
+  background: #060D0E;
+  box-shadow: 3px 3px 6px #020708, -3px -3px 6px #101E20;
+}
+@utility neu-raised-lg {
+  background: #060D0E;
+  box-shadow: 10px 10px 20px #020708, -10px -10px 20px #101E20;
+}
+@utility neu-inset {
+  background: #060D0E;
+  box-shadow: inset 4px 4px 8px #020708, inset -4px -4px 8px #101E20;
+}
+@utility neu-hover {
+  transition: box-shadow .2s ease, transform .15s ease;
+  &:hover {
+    box-shadow: 10px 10px 20px #020708, -10px -10px 20px #101E20;
+  }
+}
+
+/* Orbital loader */
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.orbit-spin { animation: orbit 1.2s linear infinite; }
+
+/* Status chip helpers */
+.chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
